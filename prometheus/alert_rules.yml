@@ -1,0 +1,11 @@
+groups:
+  - name: guestbook
+    rules:
+      - alert: GuestbookHighRequestRate
+        expr: sum(rate(http_requests_total{endpoint!="/metrics"}[1m])) > 5
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Guestbook request rate is high"
+          description: "Request rate is above 5 requests/second for 15 seconds."

@@ -65,3 +65,16 @@ git switch main
 git merge observability
 git push -u origin main
 ```
+
+
+# Guestbook Observability
+
+FastAPI + PostgreSQL с базовым полным стеком наблюдаемости.
+
+## Запуск
+
+```bash
+cp .env.example .env
+# Замените оба пароля в .env
+docker compose up --build -d
+docker compose ps
